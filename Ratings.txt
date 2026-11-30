@@ -166,5 +166,21 @@
     "instructorLastName": "Smith",
     "rating": 2,
     "studentUsername": "ewong"
+  },
+  {
+    "ratingId": "R022",
+    "classId": "C002",
+    "instructorFirstName": "Mei",
+    "instructorLastName": "Tan",
+    "rating": 4,
+    "studentUsername": "dlim"
+  },
+  {
+    "ratingId": "R023",
+    "classId": "C005",
+    "instructorFirstName": "John",
+    "instructorLastName": "Smith",
+    "rating": 3,
+    "studentUsername": "dlim"
   }
 ]

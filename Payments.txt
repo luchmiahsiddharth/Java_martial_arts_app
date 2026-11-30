@@ -1,6 +1,7 @@
 [
   {
     "paymentId": "P001",
+    "bookingId": "B001",
     "classId": "C001",
     "username": "arahman",
     "fee": 25.0,
@@ -8,6 +9,7 @@
   },
   {
     "paymentId": "P002",
+    "bookingId": "B002",
     "classId": "C001",
     "username": "dlim",
     "fee": 25.0,
@@ -15,6 +17,7 @@
   },
   {
     "paymentId": "P003",
+    "bookingId": "B003",
     "classId": "C001",
     "username": "pnair",
     "fee": 25.0,
@@ -22,6 +25,7 @@
   },
   {
     "paymentId": "P004",
+    "bookingId": "B004",
     "classId": "C001",
     "username": "lpereira",
     "fee": 25.0,
@@ -29,6 +33,7 @@
   },
   {
     "paymentId": "P005",
+    "bookingId": "B005",
     "classId": "C002",
     "username": "arahman",
     "fee": 30.0,
@@ -36,6 +41,7 @@
   },
   {
     "paymentId": "P006",
+    "bookingId": "B006",
     "classId": "C002",
     "username": "dlim",
     "fee": 30.0,
@@ -43,6 +49,7 @@
   },
   {
     "paymentId": "P007",
+    "bookingId": "B007",
     "classId": "C002",
     "username": "lpereira",
     "fee": 30.0,
@@ -50,6 +57,7 @@
   },
   {
     "paymentId": "P008",
+    "bookingId": "B008",
     "classId": "C003",
     "username": "dlim",
     "fee": 28.0,
@@ -57,6 +65,7 @@
   },
   {
     "paymentId": "P009",
+    "bookingId": "B009",
     "classId": "C003",
     "username": "lpereira",
     "fee": 28.0,
@@ -64,6 +73,7 @@
   },
   {
     "paymentId": "P010",
+    "bookingId": "B010",
     "classId": "C003",
     "username": "pnair",
     "fee": 28.0,
@@ -71,6 +81,7 @@
   },
   {
     "paymentId": "P011",
+    "bookingId": "B011",
     "classId": "C003",
     "username": "smartinez",
     "fee": 28.0,
@@ -78,6 +89,7 @@
   },
   {
     "paymentId": "P012",
+    "bookingId": "B012",
     "classId": "C004",
     "username": "arahman",
     "fee": 35.0,
@@ -85,6 +97,7 @@
   },
   {
     "paymentId": "P013",
+    "bookingId": "B013",
     "classId": "C004",
     "username": "smartinez",
     "fee": 35.0,
@@ -92,6 +105,7 @@
   },
   {
     "paymentId": "P014",
+    "bookingId": "B014",
     "classId": "C004",
     "username": "ktanaka",
     "fee": 35.0,
@@ -99,6 +113,7 @@
   },
   {
     "paymentId": "P015",
+    "bookingId": "B015",
     "classId": "C004",
     "username": "lpereira",
     "fee": 35.0,
@@ -106,6 +121,7 @@
   },
   {
     "paymentId": "P016",
+    "bookingId": "B016",
     "classId": "C005",
     "username": "pnair",
     "fee": 32.0,
@@ -113,6 +129,7 @@
   },
   {
     "paymentId": "P017",
+    "bookingId": "B017",
     "classId": "C005",
     "username": "dlim",
     "fee": 32.0,
@@ -120,6 +137,7 @@
   },
   {
     "paymentId": "P018",
+    "bookingId": "B018",
     "classId": "C005",
     "username": "ktanaka",
     "fee": 32.0,
@@ -127,6 +145,7 @@
   },
   {
     "paymentId": "P019",
+    "bookingId": "B019",
     "classId": "C005",
     "username": "fkhan",
     "fee": 32.0,
@@ -134,6 +153,7 @@
   },
   {
     "paymentId": "P020",
+    "bookingId": "B020",
     "classId": "C006",
     "username": "arahman",
     "fee": 22.0,
@@ -141,6 +161,7 @@
   },
   {
     "paymentId": "P021",
+    "bookingId": "B021",
     "classId": "C006",
     "username": "smartinez",
     "fee": 22.0,
@@ -148,6 +169,7 @@
   },
   {
     "paymentId": "P022",
+    "bookingId": "B022",
     "classId": "C006",
     "username": "fkhan",
     "fee": 22.0,
@@ -155,6 +177,7 @@
   },
   {
     "paymentId": "P023",
+    "bookingId": "B023",
     "classId": "C006",
     "username": "ewong",
     "fee": 22.0,
@@ -162,6 +185,7 @@
   },
   {
     "paymentId": "P024",
+    "bookingId": "B024",
     "classId": "C007",
     "username": "dlim",
     "fee": 25.0,
@@ -169,6 +193,7 @@
   },
   {
     "paymentId": "P025",
+    "bookingId": "B025",
     "classId": "C007",
     "username": "ktanaka",
     "fee": 25.0,
@@ -176,6 +201,7 @@
   },
   {
     "paymentId": "P026",
+    "bookingId": "B026",
     "classId": "C007",
     "username": "ewong",
     "fee": 25.0,
@@ -183,6 +209,7 @@
   },
   {
     "paymentId": "P027",
+    "bookingId": "B027",
     "classId": "C007",
     "username": "pnair",
     "fee": 25.0,
@@ -190,6 +217,7 @@
   },
   {
     "paymentId": "P028",
+    "bookingId": "B028",
     "classId": "C008",
     "username": "lpereira",
     "fee": 28.0,
@@ -197,6 +225,7 @@
   },
   {
     "paymentId": "P029",
+    "bookingId": "B029",
     "classId": "C008",
     "username": "fkhan",
     "fee": 28.0,
@@ -204,6 +233,7 @@
   },
   {
     "paymentId": "P030",
+    "bookingId": "B030",
     "classId": "C008",
     "username": "ewong",
     "fee": 28.0,
@@ -211,6 +241,7 @@
   },
   {
     "paymentId": "P031",
+    "bookingId": "B031",
     "classId": "C008",
     "username": "smartinez",
     "fee": 28.0,
@@ -218,6 +249,7 @@
   },
   {
     "paymentId": "P032",
+    "bookingId": "B032",
     "classId": "C009",
     "username": "smartinez",
     "fee": 30.0,
@@ -225,6 +257,7 @@
   },
   {
     "paymentId": "P033",
+    "bookingId": "B033",
     "classId": "C009",
     "username": "ktanaka",
     "fee": 30.0,
@@ -232,6 +265,7 @@
   },
   {
     "paymentId": "P034",
+    "bookingId": "B034",
     "classId": "C009",
     "username": "fkhan",
     "fee": 30.0,
@@ -239,6 +273,7 @@
   },
   {
     "paymentId": "P035",
+    "bookingId": "B035",
     "classId": "C009",
     "username": "ewong",
     "fee": 30.0,
@@ -246,6 +281,7 @@
   },
   {
     "paymentId": "P036",
+    "bookingId": "B036",
     "classId": "C010",
     "username": "arahman",
     "fee": 35.0,
@@ -253,6 +289,7 @@
   },
   {
     "paymentId": "P037",
+    "bookingId": "B037",
     "classId": "C010",
     "username": "ktanaka",
     "fee": 35.0,
@@ -260,6 +297,7 @@
   },
   {
     "paymentId": "P038",
+    "bookingId": "B038",
     "classId": "C010",
     "username": "smartinez",
     "fee": 35.0,
@@ -267,6 +305,7 @@
   },
   {
     "paymentId": "P039",
+    "bookingId": "B039",
     "classId": "C011",
     "username": "pnair",
     "fee": 32.0,
@@ -274,6 +313,7 @@
   },
   {
     "paymentId": "P040",
+    "bookingId": "B040",
     "classId": "C011",
     "username": "dlim",
     "fee": 32.0,
@@ -281,6 +321,7 @@
   },
   {
     "paymentId": "P041",
+    "bookingId": "B041",
     "classId": "C011",
     "username": "ktanaka",
     "fee": 32.0,
@@ -288,6 +329,7 @@
   },
   {
     "paymentId": "P042",
+    "bookingId": "B042",
     "classId": "C011",
     "username": "ewong",
     "fee": 32.0,
@@ -295,6 +337,7 @@
   },
   {
     "paymentId": "P043",
+    "bookingId": "B043",
     "classId": "C012",
     "username": "arahman",
     "fee": 22.0,
@@ -302,6 +345,7 @@
   },
   {
     "paymentId": "P044",
+    "bookingId": "B044",
     "classId": "C012",
     "username": "pnair",
     "fee": 22.0,
@@ -309,6 +353,7 @@
   },
   {
     "paymentId": "P045",
+    "bookingId": "B045",
     "classId": "C012",
     "username": "smartinez",
     "fee": 22.0,
@@ -316,6 +361,7 @@
   },
   {
     "paymentId": "P046",
+    "bookingId": "B046",
     "classId": "C012",
     "username": "fkhan",
     "fee": 22.0,
@@ -323,6 +369,7 @@
   },
   {
     "paymentId": "P047",
+    "bookingId": "B047",
     "classId": "C013",
     "username": "arahman",
     "fee": 25.0,
@@ -330,6 +377,7 @@
   },
   {
     "paymentId": "P048",
+    "bookingId": "B048",
     "classId": "C013",
     "username": "dlim",
     "fee": 25.0,
@@ -337,6 +385,7 @@
   },
   {
     "paymentId": "P049",
+    "bookingId": "B049",
     "classId": "C013",
     "username": "pnair",
     "fee": 25.0,
@@ -344,6 +393,7 @@
   },
   {
     "paymentId": "P050",
+    "bookingId": "B050",
     "classId": "C013",
     "username": "lpereira",
     "fee": 25.0,
@@ -351,6 +401,7 @@
   },
   {
     "paymentId": "P051",
+    "bookingId": "B051",
     "classId": "C013",
     "username": "ewong",
     "fee": 25.0,
@@ -358,6 +409,7 @@
   },
   {
     "paymentId": "P052",
+    "bookingId": "B052",
     "classId": "C014",
     "username": "smartinez",
     "fee": 30.0,
@@ -365,6 +417,7 @@
   },
   {
     "paymentId": "P053",
+    "bookingId": "B053",
     "classId": "C014",
     "username": "ktanaka",
     "fee": 30.0,
@@ -372,6 +425,7 @@
   },
   {
     "paymentId": "P054",
+    "bookingId": "B054",
     "classId": "C014",
     "username": "fkhan",
     "fee": 30.0,
@@ -379,6 +433,7 @@
   },
   {
     "paymentId": "P055",
+    "bookingId": "B055",
     "classId": "C015",
     "username": "lpereira",
     "fee": 28.0,
@@ -386,9 +441,18 @@
   },
   {
     "paymentId": "P056",
+    "bookingId": "B056",
     "classId": "C015",
     "username": "ewong",
     "fee": 28.0,
     "paymentEffected": false
+  },
+  {
+    "paymentId": "P057",
+    "bookingId": "B057",
+    "classId": "C010",
+    "username": "dlim",
+    "fee": 35.0,
+    "paymentEffected": true
   }
 ]
