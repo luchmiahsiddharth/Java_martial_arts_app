@@ -1,254 +1,380 @@
 [
   {
+    "attendanceId": "A001",
     "classId": "C001",
-    "firstName": "Aisha",
-    "lastName": "Rahman",
-    "attendance": "present"
+    "username": "arahman",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2025-09-15 19:05"
   },
   {
+    "attendanceId": "A002",
     "classId": "C001",
-    "firstName": "Daniel",
-    "lastName": "Lim",
-    "attendance": "present"
+    "username": "dlim",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2025-09-15 19:05"
   },
   {
+    "attendanceId": "A003",
     "classId": "C001",
-    "firstName": "Priya",
-    "lastName": "Nair",
-    "attendance": "absent"
+    "username": "pnair",
+    "status": "ABSENT",
+    "remarks": "No notice given",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2025-09-15 19:05"
   },
   {
+    "attendanceId": "A004",
     "classId": "C001",
-    "firstName": "Lucas",
-    "lastName": "Pereira",
-    "attendance": "present"
+    "username": "lpereira",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2025-09-15 19:05"
   },
   {
+    "attendanceId": "A005",
     "classId": "C002",
-    "firstName": "Aisha",
-    "lastName": "Rahman",
-    "attendance": "present"
+    "username": "arahman",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "nfischer",
+    "recordedAt": "2025-10-08 20:05"
   },
   {
+    "attendanceId": "A006",
     "classId": "C002",
-    "firstName": "Daniel",
-    "lastName": "Lim",
-    "attendance": "present"
+    "username": "dlim",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "nfischer",
+    "recordedAt": "2025-10-08 20:05"
   },
   {
+    "attendanceId": "A007",
     "classId": "C002",
-    "firstName": "Lucas",
-    "lastName": "Pereira",
-    "attendance": "present"
+    "username": "lpereira",
+    "status": "LATE",
+    "remarks": "Arrived 15 minutes late",
+    "recordedBy": "nfischer",
+    "recordedAt": "2025-10-08 20:05"
   },
   {
+    "attendanceId": "A008",
     "classId": "C003",
-    "firstName": "Daniel",
-    "lastName": "Lim",
-    "attendance": "absent"
+    "username": "dlim",
+    "status": "ABSENT",
+    "remarks": "No notice given",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2025-12-01 19:35"
   },
   {
+    "attendanceId": "A009",
     "classId": "C003",
-    "firstName": "Lucas",
-    "lastName": "Pereira",
-    "attendance": "present"
+    "username": "lpereira",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2025-12-01 19:35"
   },
   {
+    "attendanceId": "A010",
     "classId": "C003",
-    "firstName": "Priya",
-    "lastName": "Nair",
-    "attendance": "present"
+    "username": "pnair",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2025-12-01 19:35"
   },
   {
+    "attendanceId": "A011",
     "classId": "C003",
-    "firstName": "Sofia",
-    "lastName": "Martinez",
-    "attendance": "present"
+    "username": "smartinez",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2025-12-01 19:35"
   },
   {
+    "attendanceId": "A012",
     "classId": "C004",
-    "firstName": "Aisha",
-    "lastName": "Rahman",
-    "attendance": "present"
+    "username": "arahman",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-02-11 20:35"
   },
   {
+    "attendanceId": "A013",
     "classId": "C004",
-    "firstName": "Sofia",
-    "lastName": "Martinez",
-    "attendance": "present"
+    "username": "smartinez",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-02-11 20:35"
   },
   {
+    "attendanceId": "A014",
     "classId": "C004",
-    "firstName": "Kenji",
-    "lastName": "Tanaka",
-    "attendance": "absent"
+    "username": "ktanaka",
+    "status": "ABSENT",
+    "remarks": "No notice given",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-02-11 20:35"
   },
   {
+    "attendanceId": "A015",
     "classId": "C004",
-    "firstName": "Lucas",
-    "lastName": "Pereira",
-    "attendance": "present"
+    "username": "lpereira",
+    "status": "LATE",
+    "remarks": "Arrived 15 minutes late",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-02-11 20:35"
   },
   {
+    "attendanceId": "A016",
     "classId": "C005",
-    "firstName": "Priya",
-    "lastName": "Nair",
-    "attendance": "present"
+    "username": "pnair",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2026-04-13 19:05"
   },
   {
+    "attendanceId": "A017",
     "classId": "C005",
-    "firstName": "Daniel",
-    "lastName": "Lim",
-    "attendance": "present"
+    "username": "dlim",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2026-04-13 19:05"
   },
   {
+    "attendanceId": "A018",
     "classId": "C005",
-    "firstName": "Kenji",
-    "lastName": "Tanaka",
-    "attendance": "present"
+    "username": "ktanaka",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2026-04-13 19:05"
   },
   {
+    "attendanceId": "A019",
     "classId": "C005",
-    "firstName": "Fatima",
-    "lastName": "Khan",
-    "attendance": "absent"
+    "username": "fkhan",
+    "status": "ABSENT",
+    "remarks": "No notice given",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2026-04-13 19:05"
   },
   {
+    "attendanceId": "A020",
     "classId": "C006",
-    "firstName": "Aisha",
-    "lastName": "Rahman",
-    "attendance": "present"
+    "username": "arahman",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-06-08 20:05"
   },
   {
+    "attendanceId": "A021",
     "classId": "C006",
-    "firstName": "Sofia",
-    "lastName": "Martinez",
-    "attendance": "present"
+    "username": "smartinez",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-06-08 20:05"
   },
   {
+    "attendanceId": "A022",
     "classId": "C006",
-    "firstName": "Fatima",
-    "lastName": "Khan",
-    "attendance": "present"
+    "username": "fkhan",
+    "status": "LATE",
+    "remarks": "Arrived 15 minutes late",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-06-08 20:05"
   },
   {
+    "attendanceId": "A023",
     "classId": "C006",
-    "firstName": "Ethan",
-    "lastName": "Wong",
-    "attendance": "absent"
+    "username": "ewong",
+    "status": "ABSENT",
+    "remarks": "No notice given",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-06-08 20:05"
   },
   {
+    "attendanceId": "A024",
     "classId": "C007",
-    "firstName": "Daniel",
-    "lastName": "Lim",
-    "attendance": "present"
+    "username": "dlim",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2026-08-10 19:05"
   },
   {
+    "attendanceId": "A025",
     "classId": "C007",
-    "firstName": "Kenji",
-    "lastName": "Tanaka",
-    "attendance": "present"
+    "username": "ktanaka",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2026-08-10 19:05"
   },
   {
+    "attendanceId": "A026",
     "classId": "C007",
-    "firstName": "Ethan",
-    "lastName": "Wong",
-    "attendance": "present"
+    "username": "ewong",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2026-08-10 19:05"
   },
   {
+    "attendanceId": "A027",
     "classId": "C007",
-    "firstName": "Priya",
-    "lastName": "Nair",
-    "attendance": "present"
+    "username": "pnair",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2026-08-10 19:05"
   },
   {
+    "attendanceId": "A028",
     "classId": "C008",
-    "firstName": "Lucas",
-    "lastName": "Pereira",
-    "attendance": "present"
+    "username": "lpereira",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-09-14 19:35"
   },
   {
+    "attendanceId": "A029",
     "classId": "C008",
-    "firstName": "Fatima",
-    "lastName": "Khan",
-    "attendance": "present"
+    "username": "fkhan",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-09-14 19:35"
   },
   {
+    "attendanceId": "A030",
     "classId": "C008",
-    "firstName": "Ethan",
-    "lastName": "Wong",
-    "attendance": "present"
+    "username": "ewong",
+    "status": "LATE",
+    "remarks": "Arrived 15 minutes late",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-09-14 19:35"
   },
   {
+    "attendanceId": "A031",
     "classId": "C008",
-    "firstName": "Sofia",
-    "lastName": "Martinez",
-    "attendance": "absent"
+    "username": "smartinez",
+    "status": "ABSENT",
+    "remarks": "No notice given",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-09-14 19:35"
   },
   {
+    "attendanceId": "A032",
     "classId": "C009",
-    "firstName": "Sofia",
-    "lastName": "Martinez",
-    "attendance": "present"
+    "username": "smartinez",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2026-10-07 20:05"
   },
   {
+    "attendanceId": "A033",
     "classId": "C009",
-    "firstName": "Kenji",
-    "lastName": "Tanaka",
-    "attendance": "present"
+    "username": "ktanaka",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2026-10-07 20:05"
   },
   {
+    "attendanceId": "A034",
     "classId": "C009",
-    "firstName": "Fatima",
-    "lastName": "Khan",
-    "attendance": "present"
+    "username": "fkhan",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2026-10-07 20:05"
   },
   {
+    "attendanceId": "A035",
     "classId": "C009",
-    "firstName": "Ethan",
-    "lastName": "Wong",
-    "attendance": "absent"
+    "username": "ewong",
+    "status": "ABSENT",
+    "remarks": "No notice given",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2026-10-07 20:05"
   },
   {
+    "attendanceId": "A036",
     "classId": "C010",
-    "firstName": "Aisha",
-    "lastName": "Rahman",
-    "attendance": "absent"
+    "username": "arahman",
+    "status": "ABSENT",
+    "remarks": "No notice given",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-10-14 20:35"
   },
   {
+    "attendanceId": "A037",
     "classId": "C010",
-    "firstName": "Kenji",
-    "lastName": "Tanaka",
-    "attendance": "present"
+    "username": "ktanaka",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-10-14 20:35"
   },
   {
+    "attendanceId": "A038",
     "classId": "C010",
-    "firstName": "Sofia",
-    "lastName": "Martinez",
-    "attendance": "present"
+    "username": "smartinez",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-10-14 20:35"
   },
   {
+    "attendanceId": "A039",
     "classId": "C011",
-    "firstName": "Priya",
-    "lastName": "Nair",
-    "attendance": "present"
+    "username": "pnair",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2026-10-19 19:05"
   },
   {
+    "attendanceId": "A040",
     "classId": "C011",
-    "firstName": "Daniel",
-    "lastName": "Lim",
-    "attendance": "present"
+    "username": "dlim",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2026-10-19 19:05"
   },
   {
+    "attendanceId": "A041",
     "classId": "C011",
-    "firstName": "Kenji",
-    "lastName": "Tanaka",
-    "attendance": "present"
+    "username": "ktanaka",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2026-10-19 19:05"
   },
   {
+    "attendanceId": "A042",
     "classId": "C011",
-    "firstName": "Ethan",
-    "lastName": "Wong",
-    "attendance": "present"
+    "username": "ewong",
+    "status": "LATE",
+    "remarks": "Arrived 15 minutes late",
+    "recordedBy": "sadeyemi",
+    "recordedAt": "2026-10-19 19:05"
   }
 ]
