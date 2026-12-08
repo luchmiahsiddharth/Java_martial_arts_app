@@ -36,9 +36,7 @@ public class ManagePayment extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ManagePayment.class.getName());
 
-    /**
-     * Creates new form ManagePayment
-     */
+   //Creates new form ManagePayment
     public ManagePayment() {
         initComponents();
         setExtendedState(MAXIMIZED_BOTH);
@@ -66,7 +64,7 @@ public class ManagePayment extends javax.swing.JFrame {
         btnsearchpayment.addActionListener(e -> searchPayments());
         txtsearchpayment.addActionListener(e -> searchPayments());      // Enter key
  
-        txtsearchpayment.setText("");                                    // remove "jTextField1"
+        txtsearchpayment.setText("");                                // remove "jTextField1"
  
         loadPendingPayments();
         loadPastPayments("");
@@ -76,7 +74,7 @@ public class ManagePayment extends javax.swing.JFrame {
         try (Reader r = new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8)) {
             return JsonParser.parseReader(r).getAsJsonArray();
         } catch (Exception e) {
-            return new JsonArray();            // missing or empty file -> empty list
+            return new JsonArray();        // missing or empty file -> empty list
         }
     }
         private void writeJsonArray(String file, JsonArray array) throws IOException {
@@ -93,7 +91,7 @@ public class ManagePayment extends javax.swing.JFrame {
             JsonObject c = el.getAsJsonObject();
             if (getString(c, "classId").equals(classId)) return getString(c, "className");
         }
-        return classId;                         // fallback: show the ID
+        return classId;                // fallback: show the ID
     }
         private boolean isBookingCancelled(String bookingId) {
         for (JsonElement el : readJsonArray(BOOKINGS_FILE)) {
@@ -247,12 +245,17 @@ public class ManagePayment extends javax.swing.JFrame {
         );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                formFocusLost(evt);
+            }
+        });
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI Semilight", 1, 24)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Segoe UI Semilight", 1, 36)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Manage Payments");
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 90, -1, -1));
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 80, -1, -1));
 
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Dynamic Martial Arts Abstract Banner.png"))); // NOI18N
         jLabel2.setText("jLabel2");
@@ -268,21 +271,35 @@ public class ManagePayment extends javax.swing.JFrame {
             new String [] {
                 "Booking ID", "Class Name", "Fee", "Payment Status"
             }
-        ));
-        jScrollPane1.setViewportView(tblpending);
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
 
-        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 290, 550, 340));
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane1.setViewportView(tblpending);
+        if (tblpending.getColumnModel().getColumnCount() > 0) {
+            tblpending.getColumnModel().getColumn(0).setResizable(false);
+            tblpending.getColumnModel().getColumn(1).setResizable(false);
+            tblpending.getColumnModel().getColumn(2).setResizable(false);
+            tblpending.getColumnModel().getColumn(3).setResizable(false);
+        }
+
+        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 300, 630, 340));
         getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 290, -1, -1));
         getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 280, -1, -1));
 
         jLabel5.setFont(new java.awt.Font("Segoe UI Semilight", 1, 18)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(255, 255, 255));
         jLabel5.setText("Pending payments");
-        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 230, -1, -1));
+        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 230, -1, -1));
 
         btnpay.setText("Pay Now");
         btnpay.addActionListener(this::btnpayActionPerformed);
-        getContentPane().add(btnpay, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 650, 80, 30));
+        getContentPane().add(btnpay, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 660, 80, 30));
 
         tblpastpayments.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -294,26 +311,46 @@ public class ManagePayment extends javax.swing.JFrame {
             new String [] {
                 "Payment ID", "Booking ID", "Class Name", "Fee", "Status"
             }
-        ));
-        jScrollPane2.setViewportView(tblpastpayments);
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
 
-        getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 330, 590, 300));
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane2.setViewportView(tblpastpayments);
+        if (tblpastpayments.getColumnModel().getColumnCount() > 0) {
+            tblpastpayments.getColumnModel().getColumn(0).setResizable(false);
+            tblpastpayments.getColumnModel().getColumn(1).setResizable(false);
+            tblpastpayments.getColumnModel().getColumn(2).setResizable(false);
+            tblpastpayments.getColumnModel().getColumn(3).setResizable(false);
+            tblpastpayments.getColumnModel().getColumn(4).setResizable(false);
+        }
+
+        getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 340, 610, 300));
 
         txtsearchpayment.setText("Search Payment");
+        txtsearchpayment.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                txtsearchpaymentFocusGained(evt);
+            }
+        });
         txtsearchpayment.addActionListener(this::txtsearchpaymentActionPerformed);
-        getContentPane().add(txtsearchpayment, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 282, 290, 30));
+        getContentPane().add(txtsearchpayment, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 300, 360, 30));
 
         btnsearchpayment.setText("Search");
-        getContentPane().add(btnsearchpayment, new org.netbeans.lib.awtextra.AbsoluteConstraints(1020, 283, 70, 30));
+        getContentPane().add(btnsearchpayment, new org.netbeans.lib.awtextra.AbsoluteConstraints(1170, 300, 70, 30));
 
         jLabel6.setFont(new java.awt.Font("Segoe UI Semilight", 1, 18)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(255, 255, 255));
         jLabel6.setText("Past Payments");
-        getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 230, -1, -1));
+        getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 230, -1, -1));
 
         jLabel7.setForeground(new java.awt.Color(255, 255, 255));
         jLabel7.setText("Select a booking to pay");
-        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 270, -1, -1));
+        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 280, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -326,6 +363,19 @@ public class ManagePayment extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnpayActionPerformed
 
+    private void txtsearchpaymentFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtsearchpaymentFocusGained
+        // TODO add your handling code here:
+        if (txtsearchpayment.getText().equals("Search Payments")) {
+        txtsearchpayment.setText("");
+    }//GEN-LAST:event_txtsearchpaymentFocusGained
+    }
+    private void formFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_formFocusLost
+        // TODO add your handling code here:
+        if (txtsearchpayment.getText().trim().isEmpty()) {
+        txtsearchpayment.setText("Search Ratings");
+    }
+    }//GEN-LAST:event_formFocusLost
+    
     /**
      * @param args the command line arguments
      */

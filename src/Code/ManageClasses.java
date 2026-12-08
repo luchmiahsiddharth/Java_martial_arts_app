@@ -71,14 +71,14 @@ public class ManageClasses extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI Semilight", 2, 24)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Segoe UI Semilight", 1, 36)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("Manage Classes");
-        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 90, -1, -1));
+        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 80, -1, -1));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Dynamic Martial Arts Abstract Banner.png"))); // NOI18N
         jLabel1.setText("jLabel1");
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(-6, 0, 2250, 170));
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(-6, 0, 2250, 200));
 
         tblAvailableClasses.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -90,17 +90,31 @@ public class ManageClasses extends javax.swing.JFrame {
             new String [] {
                 "Class ID", "Class Name", "Instructor Name", "Fee", "Date", "Time"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane1.setViewportView(tblAvailableClasses);
         if (tblAvailableClasses.getColumnModel().getColumnCount() > 0) {
+            tblAvailableClasses.getColumnModel().getColumn(0).setResizable(false);
             tblAvailableClasses.getColumnModel().getColumn(0).setPreferredWidth(20);
+            tblAvailableClasses.getColumnModel().getColumn(1).setResizable(false);
             tblAvailableClasses.getColumnModel().getColumn(1).setPreferredWidth(40);
+            tblAvailableClasses.getColumnModel().getColumn(2).setResizable(false);
             tblAvailableClasses.getColumnModel().getColumn(2).setPreferredWidth(40);
+            tblAvailableClasses.getColumnModel().getColumn(3).setResizable(false);
             tblAvailableClasses.getColumnModel().getColumn(3).setPreferredWidth(25);
+            tblAvailableClasses.getColumnModel().getColumn(4).setResizable(false);
             tblAvailableClasses.getColumnModel().getColumn(4).setPreferredWidth(20);
+            tblAvailableClasses.getColumnModel().getColumn(5).setResizable(false);
         }
 
-        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 300, 600, 410));
+        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 300, 600, 410));
 
         tblBookings.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -112,39 +126,65 @@ public class ManageClasses extends javax.swing.JFrame {
             new String [] {
                 "Booking ID", "Class ID", "Class Name", "Date", "Time", "Status"
             }
-        ));
-        jScrollPane2.setViewportView(tblBookings);
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false
+            };
 
-        getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 340, 660, 360));
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane2.setViewportView(tblBookings);
+        if (tblBookings.getColumnModel().getColumnCount() > 0) {
+            tblBookings.getColumnModel().getColumn(0).setResizable(false);
+            tblBookings.getColumnModel().getColumn(1).setResizable(false);
+            tblBookings.getColumnModel().getColumn(2).setResizable(false);
+            tblBookings.getColumnModel().getColumn(3).setResizable(false);
+            tblBookings.getColumnModel().getColumn(5).setResizable(false);
+        }
+
+        getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 340, 660, 360));
 
         jLabel3.setFont(new java.awt.Font("Segoe UI Semilight", 1, 18)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("Available Classes");
-        getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 230, -1, -1));
+        getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 230, -1, -1));
 
         jLabel4.setFont(new java.awt.Font("Segoe UI Semilight", 1, 18)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(255, 255, 255));
         jLabel4.setText("View Booked Classes");
-        getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 230, -1, -1));
+        getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 230, -1, -1));
 
-        searchBookingtxt.setText("Search booking");
-        getContentPane().add(searchBookingtxt, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 280, 370, 30));
+        searchBookingtxt.setText("Search Booking");
+        searchBookingtxt.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                searchBookingtxtFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                searchBookingtxtFocusLost(evt);
+            }
+        });
+        searchBookingtxt.addActionListener(this::searchBookingtxtActionPerformed);
+        getContentPane().add(searchBookingtxt, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 280, 370, 30));
 
         searchBookingbtn.setText("Search");
         searchBookingbtn.addActionListener(this::searchBookingbtnActionPerformed);
-        getContentPane().add(searchBookingbtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(1150, 280, -1, 30));
+        getContentPane().add(searchBookingbtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(1180, 280, -1, 30));
 
+        CancelBookingbtn.setBackground(new java.awt.Color(255, 0, 51));
+        CancelBookingbtn.setForeground(new java.awt.Color(255, 255, 255));
         CancelBookingbtn.setText("Cancel");
         CancelBookingbtn.addActionListener(this::CancelBookingbtnActionPerformed);
-        getContentPane().add(CancelBookingbtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(1320, 710, 110, 30));
+        getContentPane().add(CancelBookingbtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(1350, 710, 110, 30));
 
         RescheduleBookingbtn.setText("Reschedule");
         RescheduleBookingbtn.addActionListener(this::RescheduleBookingbtnActionPerformed);
-        getContentPane().add(RescheduleBookingbtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(1200, 710, 100, 30));
+        getContentPane().add(RescheduleBookingbtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(1230, 710, 100, 30));
 
         BookClassbtn.setText("Book");
         BookClassbtn.addActionListener(this::BookClassbtnActionPerformed);
-        getContentPane().add(BookClassbtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 720, 110, 30));
+        getContentPane().add(BookClassbtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 720, 110, 30));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -171,7 +211,24 @@ public class ManageClasses extends javax.swing.JFrame {
         // TODO add your handling code here:
         bookClass();
     }//GEN-LAST:event_BookClassbtnActionPerformed
-                                            
+
+    private void searchBookingtxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBookingtxtActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_searchBookingtxtActionPerformed
+
+    private void searchBookingtxtFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_searchBookingtxtFocusGained
+        // TODO add your handling code here:
+        if (searchBookingtxt.getText().equals("Search Booking")) {
+        searchBookingtxt.setText("");
+    }            
+    }//GEN-LAST:event_searchBookingtxtFocusGained
+
+    private void searchBookingtxtFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_searchBookingtxtFocusLost
+        // TODO add your handling code here:
+        if (searchBookingtxt.getText().trim().isEmpty()) {
+        searchBookingtxt.setText("Search Booking");
+    }//GEN-LAST:event_searchBookingtxtFocusLost
+    }                                        
     
     /**
      */
@@ -189,7 +246,7 @@ public class ManageClasses extends javax.swing.JFrame {
         }
     }
 
-// next ID = highest existing number + 1  (B056 -> B057)
+// generating new booking ID :next ID = highest existing number + 1  (B056 -> B057)
     private String generateId(JsonArray records, String key, String prefix) {
     int max = 0;
         for (JsonElement el : records) {
@@ -248,10 +305,7 @@ public class ManageClasses extends javax.swing.JFrame {
         }
     }
     
-    
-    
-    
-    
+
     private void bookClass() {
     // student selects a class in the available classes table, then clicks Book
     int row = tblAvailableClasses.getSelectedRow();
@@ -277,7 +331,7 @@ public class ManageClasses extends javax.swing.JFrame {
         return;
     }
 
-    // already booked? any free seat (null)?
+    // checking if class is already booked or if any free seat available
     JsonArray students = selectedClass.getAsJsonArray("students");
     int emptySlot = -1;
     for (int i = 0; i < students.size(); i++) {
@@ -294,10 +348,10 @@ public class ManageClasses extends javax.swing.JFrame {
         return;
     }
 
-    // 1. put the student's username in the free seat
+    // putting the student's username in the free seat
     students.set(emptySlot, new JsonPrimitive(username));
 
-    // 2. new booking, ID based on the last one in Bookings.txt
+    // new bookingID based on the last one in Bookings.txt
     JsonArray bookings = readJsonArray("Bookings.txt");
     String bookingId = generateId(bookings, "bookingId", "B");
 
@@ -311,7 +365,7 @@ public class ManageClasses extends javax.swing.JFrame {
     booking.addProperty("status", "Booked");
     bookings.add(booking);
 
-    // 3. pending payment linked to this booking
+    // pending payment linked to this booking
     JsonArray payments = readJsonArray("Payments.txt");
 
     JsonObject payment = new JsonObject();
@@ -323,7 +377,7 @@ public class ManageClasses extends javax.swing.JFrame {
     payment.addProperty("paymentEffected", false);      // false = still to be paid
     payments.add(payment);
 
-    // 4. save all three files
+    // save all three files
     try {
         writeJsonArray("Martial_Classes.txt", classRecords);
         writeJsonArray("Bookings.txt", bookings);
@@ -337,15 +391,7 @@ public class ManageClasses extends javax.swing.JFrame {
         "Class booked! Your booking ID is " + bookingId + ".\nPlease pay in Manage Payment.");
     loadClasses();       // Seats Left goes down by one
     viewBookings();      // the new booking appears in the bookings table
-    }    //student selects a class in table showing avaialble classes then clicks the book button 
-        
-        //allows a student to book a class
-        //generate a new BookingID based on the last ID in the class.txt
-        // append the bookingID the classID etc.. into the array and load it back into the textfile. 
-        // Bookings.txt will contain all the bookings, along with the studentID 
-                
-        
-    
+    }   
     
     private void cancelBooking() {
     // student selects a booking, then clicks Cancel
@@ -370,7 +416,7 @@ public class ManageClasses extends javax.swing.JFrame {
             JOptionPane.YES_NO_OPTION);
     if (choice != JOptionPane.YES_OPTION) return;
 
-    // 1. student's name removed from the class (their slot becomes null again)
+    // student's name removed from the class (their slot becomes null again)
     JsonArray classRecords = readJsonArray("Martial_Classes.txt");
     for (JsonElement el : classRecords) {
         JsonObject c = el.getAsJsonObject();
@@ -387,7 +433,7 @@ public class ManageClasses extends javax.swing.JFrame {
         }
     }
 
-    // 2. booking status changed to Cancelled
+    // booking status changed to Cancelled
     JsonArray bookings = readJsonArray("Bookings.txt");
     for (JsonElement el : bookings) {
         JsonObject b = el.getAsJsonObject();
@@ -396,7 +442,7 @@ public class ManageClasses extends javax.swing.JFrame {
         }
     }
 
-    // 3. remove this booking's UNPAID payment (paid payments are kept)
+    // remove this booking's UNPAID payment (paid payments are kept)
     JsonArray payments = readJsonArray("Payments.txt");
     for (int i = payments.size() - 1; i >= 0; i--) {
         JsonObject p = payments.get(i).getAsJsonObject();
@@ -409,7 +455,7 @@ public class ManageClasses extends javax.swing.JFrame {
         }
     }
 
-    // 4. save all three files
+    // save all three files
     try {
         writeJsonArray("Martial_Classes.txt", classRecords);
         writeJsonArray("Bookings.txt", bookings);
@@ -531,7 +577,7 @@ private void rescheduleBooking() {
         }
     }
 
-    // 2. take a seat in the new class
+    // take a seat in the new class
     JsonArray newStudents = newClass.getAsJsonArray("students");
     for (int i = 0; i < newStudents.size(); i++) {
         if (newStudents.get(i).isJsonNull()) {
@@ -540,7 +586,7 @@ private void rescheduleBooking() {
         }
     }
 
-    // 3. update the booking (same booking ID, new class, date and time)
+    // update the booking (same booking ID, new class, date and time)
     JsonArray bookings = readJsonArray("Bookings.txt");
     for (JsonElement el : bookings) {
         JsonObject b = el.getAsJsonObject();
@@ -552,7 +598,7 @@ private void rescheduleBooking() {
         }
     }
 
-    // 4. update the payment: it follows the booking to the new class
+    // update the payment: it follows the booking to the new class
     for (JsonElement el : payments) {
         JsonObject p = el.getAsJsonObject();
         if (p.has("bookingId") && p.get("bookingId").getAsString().equals(bookingId)) {
@@ -561,7 +607,7 @@ private void rescheduleBooking() {
         }
     }
 
-    // 5. save all three files
+    //save all three files
     try {
         writeJsonArray("Martial_Classes.txt", classRecords);
         writeJsonArray("Bookings.txt", bookings);
