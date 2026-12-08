@@ -37,6 +37,7 @@ public class StudentDashboard extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        btnLogOut = new javax.swing.JButton();
         welcomelbl = new javax.swing.JLabel();
         bannerlbl = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
@@ -49,7 +50,14 @@ public class StudentDashboard extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        welcomelbl.setFont(new java.awt.Font("Segoe UI Semilight", 3, 36)); // NOI18N
+        btnLogOut.setBackground(new java.awt.Color(0, 51, 153));
+        btnLogOut.setFont(new java.awt.Font("Segoe UI Semilight", 1, 18)); // NOI18N
+        btnLogOut.setForeground(new java.awt.Color(255, 255, 255));
+        btnLogOut.setText("Log Out");
+        btnLogOut.addActionListener(this::btnLogOutActionPerformed);
+        getContentPane().add(btnLogOut, new org.netbeans.lib.awtextra.AbsoluteConstraints(1340, 80, 130, 40));
+
+        welcomelbl.setFont(new java.awt.Font("Segoe UI Semilight", 1, 36)); // NOI18N
         welcomelbl.setForeground(new java.awt.Color(255, 255, 255));
         welcomelbl.setText("Welcome ");
         getContentPane().add(welcomelbl, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 10, 1060, 180));
@@ -106,6 +114,17 @@ public class StudentDashboard extends javax.swing.JFrame {
         ManageClasses.main(args);
     }//GEN-LAST:event_ManageBoookingbtnActionPerformed
 
+    private void btnLogOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogOutActionPerformed
+        // TODO add your handling code here:
+        javax.swing.SwingUtilities.invokeLater(() -> {
+                    for (java.awt.Window window : java.awt.Window.getWindows()) {
+                        window.dispose();
+                    }
+        });
+        String[] args = null;
+        LandingPage.main(args);
+    }//GEN-LAST:event_btnLogOutActionPerformed
+
 
 /**
      * @param args the command line arguments
@@ -137,6 +156,7 @@ public class StudentDashboard extends javax.swing.JFrame {
     private javax.swing.JButton ManagePaymentsbtn;
     private javax.swing.JButton Ratingsbtn;
     private javax.swing.JLabel bannerlbl;
+    private javax.swing.JButton btnLogOut;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

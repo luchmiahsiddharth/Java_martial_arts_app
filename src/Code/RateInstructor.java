@@ -42,9 +42,7 @@ public class RateInstructor extends javax.swing.JFrame {
     private final Map<String, String> classInstructor = new HashMap<>();  // classId -> instructor username
     private javax.swing.ButtonGroup scoreGroup;
 
-    // =====================================================================
-    //  Constructor
-    // =====================================================================
+    
     public RateInstructor() {
         initComponents();
         setDefaultCloseOperation(DISPOSE_ON_CLOSE); 
@@ -73,16 +71,16 @@ public class RateInstructor extends javax.swing.JFrame {
         SearchRating.addActionListener(e -> searchRatings());            // Enter key in the search box
 
         txtInstructor.setEditable(false);
-        SearchRating.setText("");                                        // remove the "Search" placeholder
+        SearchRating.setText("Search Ratings");                                        // remove the "Search" placeholder
+        SearchRating.setForeground(java.awt.Color.GRAY);
         
 
         loadBookedClasses();
         loadRatings("");
     }
 
-    // =====================================================================
+    
     //  File helpers
-    // =====================================================================
     private JsonArray readJsonArray(String file) {
         try (Reader r = new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8)) {
             return JsonParser.parseReader(r).getAsJsonArray();
@@ -114,9 +112,8 @@ public class RateInstructor extends javax.swing.JFrame {
         return (o.has(key) && !o.get(key).isJsonNull()) ? o.get(key).getAsString() : "";
     }
 
-    // =====================================================================
-    //  Rules: who can rate which class
-    // =====================================================================
+    
+    //  who can rate which class
 
     // true if the student has a non-cancelled booking for the class AND was marked present
       private boolean hasAttended(String classId) {
@@ -159,7 +156,6 @@ public class RateInstructor extends javax.swing.JFrame {
         return false;
     }
 
-    // instructor username -> { firstName, lastName }
     private String[] getInstructorName(String instructorUsername) {
         for (JsonElement el : readJsonArray(USERS_FILE)) {
             JsonObject u = el.getAsJsonObject();
@@ -179,9 +175,9 @@ public class RateInstructor extends javax.swing.JFrame {
         return 0;                                        // nothing selected
     }
 
-    // =====================================================================
+    
     //  Add a rating
-    // =====================================================================
+   
 
     // fill the combo box with classes the student attended and has not rated yet
     private void loadBookedClasses() {
@@ -263,9 +259,9 @@ public class RateInstructor extends javax.swing.JFrame {
         loadRatings("");          // the new rating appears in the table
     }
 
-    // =====================================================================
+    
     //  View / search past ratings
-    // =====================================================================
+    
     private void searchRatings() {
         String keyword = SearchRating.getText().trim();
         loadRatings(keyword);
@@ -274,7 +270,7 @@ public class RateInstructor extends javax.swing.JFrame {
         }
     }
 
-    // columns: Rating ID | Instructor Name | Rating | Comment
+    
     private void loadRatings(String keyword) {
         DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
         model.setRowCount(0);
@@ -302,10 +298,6 @@ public class RateInstructor extends javax.swing.JFrame {
         }
     }
 
-    // =====================================================================
-    //  >>> KEEP YOUR NETBEANS-GENERATED initComponents() HERE <<<
-    //  >>> AND THE "Variables declaration" BLOCK AT THE VERY END <<<
-    // =====================================================================
     
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -335,10 +327,10 @@ public class RateInstructor extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI Semilight", 3, 36)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Segoe UI Semilight", 1, 36)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("Manage Ratings");
-        getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 80, -1, -1));
+        getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 80, -1, -1));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Dynamic Martial Arts Abstract Banner.png"))); // NOI18N
         getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 2400, 200));
@@ -348,17 +340,17 @@ public class RateInstructor extends javax.swing.JFrame {
 
         jLabel5.setForeground(new java.awt.Color(255, 255, 255));
         jLabel5.setText("Rating");
-        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 480, -1, -1));
+        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 480, -1, -1));
 
         jLabel7.setFont(new java.awt.Font("Segoe UI Semilight", 1, 18)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(255, 255, 255));
         jLabel7.setText("Rate Instructor");
-        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 210, 270, 50));
+        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 210, 270, 50));
 
         jLabel8.setFont(new java.awt.Font("Segoe UI Semilight", 1, 18)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(255, 255, 255));
         jLabel8.setText("View past Ratings");
-        getContentPane().add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 220, -1, -1));
+        getContentPane().add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 220, -1, -1));
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -370,66 +362,84 @@ public class RateInstructor extends javax.swing.JFrame {
             new String [] {
                 "Rating ID", "ClassID", "Instructor Name", "Rating"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane2.setViewportView(jTable1);
         if (jTable1.getColumnModel().getColumnCount() > 0) {
+            jTable1.getColumnModel().getColumn(0).setResizable(false);
             jTable1.getColumnModel().getColumn(2).setResizable(false);
+            jTable1.getColumnModel().getColumn(3).setResizable(false);
         }
 
-        getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 370, 540, 290));
+        getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 370, 620, 290));
 
         SearchRating.setText("Search Ratings");
+        SearchRating.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                SearchRatingFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                SearchRatingFocusLost(evt);
+            }
+        });
         SearchRating.addActionListener(this::SearchRatingActionPerformed);
-        getContentPane().add(SearchRating, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 300, 390, 30));
+        getContentPane().add(SearchRating, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 300, 450, 30));
 
         SearchRatingbtn.setText("Search");
-        getContentPane().add(SearchRatingbtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(1130, 300, -1, 30));
+        getContentPane().add(SearchRatingbtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(1220, 300, -1, 30));
 
         jRadioButton1.setForeground(new java.awt.Color(255, 255, 255));
         jRadioButton1.setText(" 1 ");
         jRadioButton1.addActionListener(this::jRadioButton1ActionPerformed);
-        getContentPane().add(jRadioButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 510, -1, -1));
+        getContentPane().add(jRadioButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 510, -1, -1));
 
         jRadioButton2.setForeground(new java.awt.Color(255, 255, 255));
         jRadioButton2.setText("2 ");
         jRadioButton2.addActionListener(this::jRadioButton2ActionPerformed);
-        getContentPane().add(jRadioButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 510, -1, -1));
+        getContentPane().add(jRadioButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 510, -1, -1));
 
         jRadioButton3.setForeground(new java.awt.Color(255, 255, 255));
         jRadioButton3.setText("3 ");
         jRadioButton3.addActionListener(this::jRadioButton3ActionPerformed);
-        getContentPane().add(jRadioButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 510, -1, -1));
+        getContentPane().add(jRadioButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 510, -1, -1));
 
         jRadioButton4.setForeground(new java.awt.Color(255, 255, 255));
         jRadioButton4.setText("4 ");
         jRadioButton4.addActionListener(this::jRadioButton4ActionPerformed);
-        getContentPane().add(jRadioButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 510, -1, -1));
+        getContentPane().add(jRadioButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 510, -1, -1));
 
         jRadioButton5.setForeground(new java.awt.Color(255, 255, 255));
         jRadioButton5.setText("5 ");
         jRadioButton5.addActionListener(this::jRadioButton5ActionPerformed);
-        getContentPane().add(jRadioButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 510, -1, -1));
+        getContentPane().add(jRadioButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 510, -1, -1));
 
         submitbtn.setText("Submit");
         submitbtn.addActionListener(this::submitbtnActionPerformed);
-        getContentPane().add(submitbtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 580, -1, 30));
+        getContentPane().add(submitbtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 590, -1, 30));
 
         jLabel9.setForeground(new java.awt.Color(255, 255, 255));
         jLabel9.setText("ClassID");
-        getContentPane().add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 280, -1, -1));
+        getContentPane().add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 280, -1, -1));
 
         cmbclassid.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         cmbclassid.addActionListener(this::cmbclassidActionPerformed);
-        getContentPane().add(cmbclassid, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 300, 470, 30));
+        getContentPane().add(cmbclassid, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 300, 500, 30));
 
         jLabel11.setForeground(new java.awt.Color(255, 255, 255));
         jLabel11.setText("Instructor");
-        getContentPane().add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 360, -1, -1));
+        getContentPane().add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 360, -1, -1));
 
         txtInstructor.setEditable(false);
         txtInstructor.setText("Instructor Name");
         txtInstructor.addActionListener(this::txtInstructorActionPerformed);
-        getContentPane().add(txtInstructor, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 380, 470, 30));
+        getContentPane().add(txtInstructor, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 380, 500, 30));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -470,6 +480,21 @@ public class RateInstructor extends javax.swing.JFrame {
     private void cmbclassidActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbclassidActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_cmbclassidActionPerformed
+
+    private void SearchRatingFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_SearchRatingFocusGained
+        // TODO add your handling code here:
+        if (SearchRating.getText().equals("Search Ratings")) {
+        SearchRating.setText("");
+    }
+    }//GEN-LAST:event_SearchRatingFocusGained
+
+    private void SearchRatingFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_SearchRatingFocusLost
+        // TODO add your handling code here:
+        if (SearchRating.getText().isEmpty()) {
+        SearchRating.setText("Search Ratings");
+        SearchRating.setForeground(java.awt.Color.GRAY);
+    }
+    }//GEN-LAST:event_SearchRatingFocusLost
 
     /**
      * @param args the command line arguments
