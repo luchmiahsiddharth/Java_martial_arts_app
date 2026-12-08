@@ -47,23 +47,24 @@ public class LandingPage extends javax.swing.JFrame {
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Login");
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 470, 180, 50));
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 520, 180, 50));
 
-        loginbtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Monochrome Deep Blue Field.png"))); // NOI18N
+        loginbtn.setBackground(new java.awt.Color(0, 0, 102));
         loginbtn.setText("Login");
         loginbtn.setBorder(null);
         loginbtn.setBorderPainted(false);
         loginbtn.addActionListener(this::loginbtnActionPerformed);
-        getContentPane().add(loginbtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 470, 180, 50));
+        getContentPane().add(loginbtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 520, 180, 50));
 
         paragraphlbl.setFont(new java.awt.Font("Segoe UI Semibold", 2, 14)); // NOI18N
         paragraphlbl.setForeground(new java.awt.Color(255, 255, 255));
-        paragraphlbl.setText("<html>lorem ipsum dolor sit amet consectetur adipiscing elit dolorem enim<br> deserunt libero molestias expedita placeat ut culpa nihil commodo <br>qui et mollitia aut commodo illum magna omnis est aliqua <br>\net aute amet mollit labore ducimus deleniti<br> consequatur cupidatat atque odio facilis commodo <br>\n");
-        getContentPane().add(paragraphlbl, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 340, 460, 130));
+        paragraphlbl.setText("<html>\n    Welcome to the <b>Self Defence Academy Dojo (SDAD)</b>\n    where discipline, confidence and skill come together.<br>\n    We offer a diverse range of martial arts disciplines,<br>\n    including Karate, Judo, Taekwondo and MMA, catering<br>\n    to students of all ages and experience levels.<br>\n    Whether you're looking to develop self-defence skills,<br>\n    improve fitness or master a martial art, SDAD is the<br>\n    place to begin your journey.\n    </html>");
+        getContentPane().add(paragraphlbl, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 340, 460, 170));
 
         headerlbl.setFont(new java.awt.Font("Segoe UI Semibold", 1, 48)); // NOI18N
         headerlbl.setForeground(new java.awt.Color(255, 255, 255));
-        headerlbl.setText("Generic Martial Arts Dojo Name");
+        headerlbl.setText("Self Defence Academy Dojo");
+        headerlbl.setToolTipText("");
         getContentPane().add(headerlbl, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 280, -1, -1));
 
         backgroundimagelbl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Moody Brazilian Jiu-Jitsu Training Session.png"))); // NOI18N

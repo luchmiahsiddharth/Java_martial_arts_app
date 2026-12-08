@@ -64,7 +64,7 @@ public class InstructorDashboard extends javax.swing.JFrame {
         logoutlbl.setText("logout");
         getContentPane().add(logoutlbl, new org.netbeans.lib.awtextra.AbsoluteConstraints(1290, 80, 160, 40));
 
-        logoutbtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Monochrome Deep Blue Field.png"))); // NOI18N
+        logoutbtn.setBackground(new java.awt.Color(0, 0, 102));
         logoutbtn.addActionListener(this::logoutbtnActionPerformed);
         getContentPane().add(logoutbtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(1290, 80, 160, 40));
 
@@ -108,18 +108,15 @@ public class InstructorDashboard extends javax.swing.JFrame {
         ratingslbl.setText("View Ratings");
         getContentPane().add(ratingslbl, new org.netbeans.lib.awtextra.AbsoluteConstraints(1110, 710, 350, 70));
 
-        classmanagerbtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Monochrome Deep Blue Field.png"))); // NOI18N
-        classmanagerbtn.setText("classmanagerbtn");
+        classmanagerbtn.setBackground(new java.awt.Color(0, 0, 102));
         classmanagerbtn.addActionListener(this::classmanagerbtnActionPerformed);
         getContentPane().add(classmanagerbtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 680, 350, 100));
 
-        facilityissuebtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Monochrome Deep Blue Field.png"))); // NOI18N
-        facilityissuebtn.setText("jButton2");
+        facilityissuebtn.setBackground(new java.awt.Color(0, 0, 102));
         facilityissuebtn.addActionListener(this::facilityissuebtnActionPerformed);
         getContentPane().add(facilityissuebtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 710, 350, 70));
 
-        ratingsbtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Monochrome Deep Blue Field.png"))); // NOI18N
-        ratingsbtn.setText("jButton3");
+        ratingsbtn.setBackground(new java.awt.Color(0, 0, 102));
         ratingsbtn.addActionListener(this::ratingsbtnActionPerformed);
         getContentPane().add(ratingsbtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(1110, 710, 350, 70));
         getContentPane().add(filler4, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 780, -1, 260));

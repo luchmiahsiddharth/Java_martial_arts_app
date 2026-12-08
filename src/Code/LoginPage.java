@@ -89,8 +89,8 @@ public class LoginPage extends javax.swing.JFrame {
             //     return GSON.fromJson(record, Manager.class);
             case "Administrator":
                  return GSON.fromJson(record, Administrator.class);
-            // case "Attendance_officer":
-            //     return GSON.fromJson(record, Attendance_officer.class);
+             case "Attendance_officer":
+                 return GSON.fromJson(record, AttendanceOfficer.class);
             case "Facilities_officer":
                  return GSON.fromJson(record, Facilities_officer.class);
 
@@ -146,7 +146,6 @@ public class LoginPage extends javax.swing.JFrame {
         passwordlbl = new javax.swing.JLabel();
         usernametxtfld = new javax.swing.JTextField();
         passwordtxtfld = new javax.swing.JPasswordField();
-        jLabel1 = new javax.swing.JLabel();
         loginiconlbl = new javax.swing.JLabel();
         clearbtn = new javax.swing.JButton();
         enterbtn = new javax.swing.JButton();
@@ -176,14 +175,8 @@ public class LoginPage extends javax.swing.JFrame {
         getContentPane().add(usernametxtfld, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 170, 330, 30));
         getContentPane().add(passwordtxtfld, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 280, 330, 30));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(204, 204, 204));
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("\"cool logo here\"");
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 490, 310, 40));
-
-        loginiconlbl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Monochrome Deep Blue Field.png"))); // NOI18N
-        getContentPane().add(loginiconlbl, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 470, 340, 80));
+        loginiconlbl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/sda_dojo_logo_340x80.png"))); // NOI18N
+        getContentPane().add(loginiconlbl, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 460, 340, 80));
 
         clearbtn.setText("Clear");
         clearbtn.addActionListener(this::clearbtnActionPerformed);
@@ -236,7 +229,6 @@ public class LoginPage extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton clearbtn;
     private javax.swing.JButton enterbtn;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel loginiconlbl;
     private javax.swing.JLabel logintitlelbl;
     private javax.swing.JLabel passwordlbl;

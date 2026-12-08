@@ -1,8 +1,12 @@
 package Code;
 public abstract class User {
-    protected String username, firstName, lastName, dateJoined, email, birthDate, loginPassword, role;
+    protected String username, firstName, lastName,
+            dateJoined, email, birthDate, loginPassword, role;
 
-    public User(String username, String firstName, String lastName, String dateJoined, String email, String birthDate, String loginPassword, String role) {
+    public User(String username, String firstName, String lastName,
+            String dateJoined, String email, String birthDate,
+            String loginPassword, String role) {
+        
         this.username = username;
         this.firstName = firstName;
         this.lastName = lastName;

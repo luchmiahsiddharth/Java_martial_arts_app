@@ -51,16 +51,16 @@
     "status": "PRESENT",
     "remarks": "",
     "recordedBy": "nfischer",
-    "recordedAt": "2025-10-08 20:05"
+    "recordedAt": "2026-12-08 00:52"
   },
   {
     "attendanceId": "A007",
     "classId": "C002",
     "username": "lpereira",
-    "status": "LATE",
+    "status": "PRESENT",
     "remarks": "Arrived 15 minutes late",
     "recordedBy": "nfischer",
-    "recordedAt": "2025-10-08 20:05"
+    "recordedAt": "2026-12-08 00:52"
   },
   {
     "attendanceId": "A008",
@@ -157,9 +157,9 @@
     "classId": "C005",
     "username": "ktanaka",
     "status": "PRESENT",
-    "remarks": "",
-    "recordedBy": "sadeyemi",
-    "recordedAt": "2026-04-13 19:05"
+    "remarks": "90",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-12-08 14:59"
   },
   {
     "attendanceId": "A019",
@@ -376,5 +376,59 @@
     "remarks": "Arrived 15 minutes late",
     "recordedBy": "sadeyemi",
     "recordedAt": "2026-10-19 19:05"
+  },
+  {
+    "attendanceId": "A043",
+    "classId": "C015",
+    "username": "lpereira",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-12-08 00:54"
+  },
+  {
+    "attendanceId": "A044",
+    "classId": "C015",
+    "username": "ewong",
+    "status": "ABSENT",
+    "remarks": "",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-12-08 15:22"
+  },
+  {
+    "attendanceId": "A045",
+    "classId": "C012",
+    "username": "arahman",
+    "status": "LATE",
+    "remarks": "",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-12-08 15:21"
+  },
+  {
+    "attendanceId": "A046",
+    "classId": "C012",
+    "username": "pnair",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-12-08 15:21"
+  },
+  {
+    "attendanceId": "A047",
+    "classId": "C012",
+    "username": "smartinez",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-12-08 15:21"
+  },
+  {
+    "attendanceId": "A048",
+    "classId": "C012",
+    "username": "fkhan",
+    "status": "PRESENT",
+    "remarks": "",
+    "recordedBy": "nfischer",
+    "recordedAt": "2026-12-08 15:21"
   }
 ]
