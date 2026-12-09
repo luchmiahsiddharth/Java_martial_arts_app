@@ -85,8 +85,8 @@ public class LoginPage extends javax.swing.JFrame {
                 return GSON.fromJson(record, Instructor.class);
             case "Student":
                 return GSON.fromJson(record, Student.class);
-            // case "Manager":
-            //     return GSON.fromJson(record, Manager.class);
+            case "Manager":
+                 return GSON.fromJson(record, Manager.class);
             case "Administrator":
                  return GSON.fromJson(record, Administrator.class);
              case "Attendance_officer":
