@@ -704,7 +704,45 @@ private void applyStaffTheme(java.awt.Container container) {
                     "Please fill in all fields.");
             return;
         }
+// Validate first name and last name
+if (!firstName.matches("[\\p{L} .'-]+")
+        || !lastName.matches("[\\p{L} .'-]+")) {
+    JOptionPane.showMessageDialog(this,
+            "Please enter valid first and last names.");
+    return;
+}
 
+// Validate email
+if (!email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
+    JOptionPane.showMessageDialog(this,
+            "Please enter a valid email address.");
+    return;
+}
+
+// Validate dates
+try {
+    java.time.LocalDate joined =
+            java.time.LocalDate.parse(dateJoined);
+
+    java.time.LocalDate birth =
+            java.time.LocalDate.parse(birthDate);
+
+    java.time.LocalDate today =
+            java.time.LocalDate.now();
+
+    if (birth.isAfter(today)
+            || joined.isAfter(today)
+            || !birth.isBefore(joined)) {
+        JOptionPane.showMessageDialog(this,
+                "Please enter valid birth and joining dates.");
+        return;
+    }
+
+} catch (java.time.format.DateTimeParseException e) {
+    JOptionPane.showMessageDialog(this,
+            "Invalid date. Use YYYY-MM-DD format.");
+    return;
+}
         try {
             JsonArray users = readUsers();
 
@@ -788,7 +826,55 @@ private void applyStaffTheme(java.awt.Container container) {
                 if (isStaff(user)
                         && user.get("username").getAsString()
                                 .equalsIgnoreCase(username)) {
+String firstName = txtFirstName.getText().trim();
+String lastName = txtLastName.getText().trim();
+String email = txtEmail.getText().trim();
+String dateJoined = txtDateJoined.getText().trim();
+String birthDate = txtBirthDate.getText().trim();
 
+// Validate names
+if ((!firstName.isEmpty() && !firstName.matches("[\\p{L} .'-]+"))
+        || (!lastName.isEmpty() && !lastName.matches("[\\p{L} .'-]+"))) {
+    JOptionPane.showMessageDialog(this,
+            "Please enter valid first and last names.");
+    return;
+}
+
+// Validate email
+if (!email.isEmpty() && !email.matches(
+        "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
+    JOptionPane.showMessageDialog(this,
+            "Please enter a valid email address.");
+    return;
+}
+
+// Validate dates
+try {
+    java.time.LocalDate joined = java.time.LocalDate.parse(
+            dateJoined.isEmpty()
+            ? user.get("dateJoined").getAsString()
+            : dateJoined);
+
+    java.time.LocalDate birth = java.time.LocalDate.parse(
+            birthDate.isEmpty()
+            ? user.get("birthDate").getAsString()
+            : birthDate);
+
+    java.time.LocalDate today = java.time.LocalDate.now();
+
+    if (joined.isAfter(today)
+            || birth.isAfter(today)
+            || !birth.isBefore(joined)) {
+        JOptionPane.showMessageDialog(this,
+                "Please enter valid birth and joining dates.");
+        return;
+    }
+
+} catch (java.time.format.DateTimeParseException e) {
+    JOptionPane.showMessageDialog(this,
+            "Invalid date. Use YYYY-MM-DD format.");
+    return;
+}
                     if (!txtFirstName.getText().trim().isEmpty()) {
                         user.addProperty("firstName",
                                 txtFirstName.getText().trim());
