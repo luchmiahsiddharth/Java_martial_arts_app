@@ -197,13 +197,8 @@ public class FacilitiesOfficerDashboard extends javax.swing.JFrame {
 
     private void jToggleButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton1ActionPerformed
         jToggleButton1.setSelected(false);
-        javax.swing.SwingUtilities.invokeLater(() -> {
-                    for (java.awt.Window window : java.awt.Window.getWindows()) {
-                        window.dispose();
-                    }
-        });
-        String[] args = null;
-        LandingPage.main(args);
+        this.dispose();
+        new LoginPage().setVisible(true);
     }//GEN-LAST:event_jToggleButton1ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
@@ -266,12 +261,32 @@ public class FacilitiesOfficerDashboard extends javax.swing.JFrame {
         });
 
         addBtn.addActionListener(e -> {
+            String name = nameTxt.getText().trim();
+            String qtyRaw = qtyTxt.getText().trim();
+
+            if (name.isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(d, "Equipment name cannot be empty.");
+                return;
+            }
+
+            int qty;
             try {
-                java.util.List<Equipment> list = FacilitiesStorage.loadInventory(); //[cite: 8, 12]
-                String id = FacilitiesStorage.generateNextEquipmentId(list); //[cite: 12]
-                int qty = Integer.parseInt(qtyTxt.getText().trim());
-                list.add(new Equipment(id, nameTxt.getText().trim(), qty, condBox.getSelectedItem().toString())); //[cite: 8]
-                FacilitiesStorage.saveInventory(list); //[cite: 12]
+                qty = Integer.parseInt(qtyRaw);
+            } catch (NumberFormatException ex) {
+                javax.swing.JOptionPane.showMessageDialog(d, "Quantity must be a valid number.");
+                return;
+            }
+
+            if (qty <= 0) {
+                javax.swing.JOptionPane.showMessageDialog(d, "Quantity must be greater than 0.");
+                return;
+            }
+
+            try {
+                java.util.List<Equipment> list = FacilitiesStorage.loadInventory();
+                String id = FacilitiesStorage.generateNextEquipmentId(list);
+                list.add(new Equipment(id, name, qty, condBox.getSelectedItem().toString()));
+                FacilitiesStorage.saveInventory(list);
                 nameTxt.setText("");
                 qtyTxt.setText("");
                 reload.run();
@@ -279,6 +294,7 @@ public class FacilitiesOfficerDashboard extends javax.swing.JFrame {
                 javax.swing.JOptionPane.showMessageDialog(d, ex.getMessage());
             }
         });
+
 
         updBtn.addActionListener(e -> {
             int row = table.getSelectedRow();

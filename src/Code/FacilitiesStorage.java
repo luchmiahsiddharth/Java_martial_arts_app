@@ -54,12 +54,12 @@ public class FacilitiesStorage {
         for (Equipment item : inventory) {
             if (item != null && item.getEquipmentId() != null) {
                 String id = item.getEquipmentId().trim();
-                if (id.matches("EQ\\d{1,9}")) {
-                    highest = Math.max(highest, Integer.parseInt(id.substring(2)));
+                if (id.matches("E\\d{1,9}")) {
+                    highest = Math.max(highest, Integer.parseInt(id.substring(1)));
                 }
             }
         }
-        return String.format("EQ%03d", highest + 1);
+        return String.format("E%03d", highest + 1);
     }
 
     public static List<FacilityIssue> loadFacilityIssues() throws IOException {
