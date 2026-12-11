@@ -712,7 +712,7 @@ public class ClassManagerForm extends javax.swing.JFrame {
     private boolean checkTime(String inputTime) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
         try {
-            LocalDate.parse(inputTime, formatter);
+            LocalTime.parse(inputTime, formatter);
             return true; 
         } catch (DateTimeParseException e) {
             return false; // Wrong format or invalid time

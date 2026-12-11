@@ -254,5 +254,21 @@
     "fee": 35.0,
     "date": "2026-11-11",
     "time": "19:30"
+  },
+  {
+    "classId": "C017",
+    "className": "Kung Fu Forms-CANCELLED",
+    "students": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "instructor": "jsmith",
+    "fee": "25.0",
+    "date": "2026-12-19",
+    "time": "19:00"
   }
 ]
